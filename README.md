@@ -2,7 +2,7 @@
 
 Tableau de bord d'analytics sportives : page de profil d'un utilisateur affichant son activité, ses sessions, ses performances, son score et ses données nutritionnelles sous forme de graphiques. Projet de formation OpenClassrooms (projet 12).
 
-Ce dépôt contient uniquement le front-end React. Les données proviennent d'une API HTTP externe, qui n'est pas incluse dans le dépôt.
+Ce dépôt contient le front-end React ; les données proviennent de l'API HTTP SportSee.
 
 ## Fonctionnalités
 
@@ -48,7 +48,7 @@ Ce dépôt contient uniquement le front-end React. Les données proviennent d'un
 
 ## Dépendance à l'API backend
 
-Le front interroge une API dont l'adresse est codée en dur dans `src/services/apiService.js` : `http://localhost:3000`. Quatre routes sont appelées en `GET` :
+Le front interroge l'API à l'adresse `http://localhost:3000`, définie dans `src/services/apiService.js`. Quatre routes sont appelées en `GET` :
 
 | Route | Données |
 |---|---|
@@ -57,13 +57,13 @@ Le front interroge une API dont l'adresse est codée en dur dans `src/services/a
 | `/user/:id/average-sessions` | Durée moyenne des sessions |
 | `/user/:id/performance` | Performances par type d'activité |
 
-Chaque réponse est attendue sous la forme `{ "data": ... }`. `dataFormatter.js` accepte le score sous le nom `todayScore` ou `score`.
+Chaque réponse a la forme `{ "data": ... }`. `dataFormatter.js` accepte le score sous le nom `todayScore` ou `score`.
 
 L'API doit être démarrée avant le front. Comme elle occupe le port 3000, qui est aussi le port par défaut du serveur de développement Create React App, celui-ci propose au démarrage d'utiliser un autre port : il faut l'accepter.
 
 ## Prérequis
 
-- Node.js et npm (aucune version imposée dans `package.json`).
+- Node.js et npm.
 - L'API backend SportSee, lancée localement sur le port 3000.
 
 ## Installation
@@ -81,22 +81,6 @@ npm start         # serveur de développement
 npm run build     # build de production dans build/
 ```
 
-## Tests
+## Limites connues
 
-Le script `npm test` (`react-scripts test`) existe, mais le seul fichier de test, `src/App.test.js`, est celui généré par Create React App et n'a pas été adapté à l'application. Il n'y a donc pas de tests propres au projet.
-
-## Variables d'environnement
-
-Aucune. L'URL de l'API n'est pas configurable sans modifier `src/services/apiService.js`.
-
-## Déploiement / CI
-
-Aucune configuration de déploiement ni d'intégration continue dans le dépôt.
-
-## Points à confirmer
-
-- Le dépôt de l'API backend à utiliser n'est référencé nulle part dans le code ; seuls son adresse et ses quatre routes sont connues.
-- `src/App.test.js` recherche un texte absent de l'application et monte `App` sans routeur : il échoue vraisemblablement (test non exécuté).
-- `prop-types` est importé dans `SessionsChart.js` sans être déclaré dans `package.json`.
-- `express` est déclaré dans les dépendances mais n'est importé nulle part dans `src/`.
-- Les liens « Réglage » et « Communauté » de la barre de navigation pointent vers des routes non définies, qui redirigent vers l'accueil.
+L'API SportSee n'est pas incluse dans ce dépôt : sans elle, la page de profil affiche un message d'erreur.
